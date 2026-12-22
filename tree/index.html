@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCAS70 decision tree</title>
+<meta name="claude:search" content="An interactive decision tree for the TCAS70 A-Level English exam. Students pick one of 18 question types, answer short yes/no questions, and follow six steps: Type, Question, Look, Think, Do, Check. It includes 80 worked paths for the TCAS69 paper, knowledge cards for grammar and exam skills, C1 vocabulary and an exam-day sheet. Navy and lilac study tool, like a flowchart or exam strategy guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17213f;--mute:#525c7a;--navy:#1d2a55;--lilac:#e7e2f6;--line:#cfc9e6;--card:#fff;--type:#f6cf4a;--ask:#8fd0f5;--look:#ffb566;--think:#c3aaf5;--do:#8edc93;--chk:#f7a6b4;--lit:#fff3c4;--warn:#a3283f;--soft-do:#dff5e0;--soft-think:#efe8fd}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10162a;--ink:#eceaf8;--mute:#aeb3cf;--navy:#0a0f20;--lilac:#242a4b;--line:#3b4270;--card:#181f3a;--type:#f6cf4a;--ask:#7cc4ee;--look:#ffb566;--think:#c3aaf5;--do:#8edc93;--chk:#f7a6b4;--lit:#3a3517;--warn:#f7a6b4;--soft-do:#26432f;--soft-think:#3a3260}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lato,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}p{margin:0;max-width:68ch}
+.band{padding:clamp(22px,3vw,44px) max(16px,4vw)}.in{max-width:1240px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.tag{display:inline-block;font-weight:900;font-size:14px;padding:3px 12px;border-radius:99px;color:#17213f;background:var(--c)}
+.mute{color:var(--mute)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--navy);color:#fff}header .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.6vw,46px)}header p{color:#d9d5ee}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--navy);padding:0 max(12px,4vw)}
+nav a{flex:none;color:#d9d5ee;text-decoration:none;padding:12px 14px;font-weight:700;border-radius:8px 8px 0 0}nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:6px}.steps .tag{font-size:15px}
+</style>
+<header class="band" style="padding-bottom:18px"><div class="in"><div><h1>TCAS70 decision tree</h1><p style="margin-top:8px">One route for all 80 questions: name the type, answer small questions, choose, check.</p></div>
+<div class="steps" id="steps"></div></div></header>
+<nav aria-label="Pages"><a href="#tree">Tree</a><a href="#sheet">Exam-day sheet</a><a href="#cards">Knowledge cards</a><a href="#words">C1 words</a></nav>
+
+<main>
+<style>
+section[hidden]{display:none}
+#zones{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.z{background:var(--lilac);border-radius:12px;padding:12px;position:relative}.z>b{display:block;font-family:"Noto Serif",serif;line-height:1.2}.z small{display:block;font-size:14px;color:var(--mute);margin:4px 0 8px}
+.z button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-top:6px;padding:6px 10px;line-height:1.2;font-size:16px}.z button i{font-style:normal;font-weight:900;font-size:14px;color:var(--mute)}
+.z button[aria-pressed=true]{background:var(--type);color:#17213f;border-color:var(--type);font-weight:700}.z button[aria-pressed=true] i{color:#17213f}
+#sorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:22px}#sorts ol{margin:8px 0 0;padding:0;list-style:none}#sorts li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3}#sorts li button{flex:none;min-height:36px;padding:3px 12px;font-weight:900;font-size:14px}
+#work{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+#nums{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}#nums button{padding:0;min-height:38px;font-size:14px;border-radius:6px;background:var(--lilac);border-color:transparent}#nums button.same{border-color:var(--ink)}#nums button[aria-pressed=true]{background:var(--type);color:#17213f;font-weight:900}
+.st{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}.st:first-of-type{border-top:0}.st>.tag{justify-self:start;align-self:start}.gate.off .lk,.gate.off .outs{display:none}.gate.off{padding:9px 16px}.gate.off>b{font-size:16px;margin:0!important}.gate.off>.tag{display:none}#walk{scroll-margin-top:10px}
+.gate{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;background:var(--card)}.gate.off{opacity:.72}.gate.on{border:2px solid var(--ink)}.gate.lit{background:var(--lit)}
+.gate>b{display:block;font-size:19px;line-height:1.3}.gate .lk{margin:6px 0;font-size:16px}
+.outs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.outs button{text-align:left;padding:7px 14px;line-height:1.3}.outs button.hit{background:var(--ask);color:#17213f;border-color:var(--ask);font-weight:700}
+.ex{margin-top:9px;padding:9px 13px;border-radius:8px;background:var(--soft-do)}
+.kc{font-size:15px;min-height:34px;padding:3px 12px;border-radius:99px;background:var(--soft-think);border-color:transparent}
+.item{background:var(--lilac);border-radius:14px;padding:16px 20px;margin-bottom:16px}.item .st{border-color:var(--line)}
+@media(max-width:980px){#zones{grid-template-columns:repeat(2,1fr)}#work,#sorts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#zones{grid-template-columns:1fr 1fr;gap:8px}.z{padding:9px}.z button{font-size:15px;padding:6px 7px}.st{grid-template-columns:1fr}.z small{display:none}}
+</style>
+<section id="p-tree" class="band"><div class="in">
+<h2>Which type is it?</h2><p class="mute" style="margin-top:6px">The item number gives you the zone. The question words and the shape of the options give you the type.</p>
+<div id="zones"></div>
+<div id="sorts"></div>
+<div id="work"><aside><h3>TCAS69, solved</h3><p class="mute" style="font-size:16px;margin-top:4px">Choose a number to light its path. Keep the <a href="https://assets.mytcas.com/69/answer/tcas69-eng-a-level.pdf" style="color:inherit">official paper</a> open beside this page: the questions are not copied here.</p><div id="nums"></div></aside><div id="walk"></div></div>
+</div></section>
+
+<style>table{border-collapse:collapse;width:100%;margin-top:16px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:15px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--mute)}}</style>
+<section id="p-sheet" class="band" hidden><div class="in"><h2>Exam-day sheet</h2><p class="mute" style="margin-top:6px">In the exam you need two moves for each type. The full tree is for practice. The seconds are for each question, after your first read of a long text.</p><table class="stack"><thead><tr><th>Type</th><th>Look first</th><th>Ask yourself</th><th>Check</th><th>Seconds</th></tr></thead><tbody id="sheet"></tbody></table></div></section>
+
+<style>#clist,#wlist{columns:3 320px;column-gap:16px;margin-top:16px}.card{break-inside:avoid;border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:0 0 14px;background:var(--card)}.card p{margin-top:7px;font-size:16px}.card ul{margin:7px 0 0;padding-left:18px;font-size:16px}.card .t{color:var(--warn)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fil button[aria-pressed=true]{background:var(--navy);color:#fff}input{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;flex:1 1 220px;max-width:360px}
+dialog{border:0;border-radius:14px;max-width:560px;width:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0a0f20b0}dialog .card{border:0;margin:0}dialog button{margin:0 17px 17px}
+#wlist .card{padding:10px 15px;margin-bottom:8px}</style>
+<section id="p-cards" class="band" hidden><div class="in"><h2>Knowledge cards</h2><p class="mute" style="margin-top:6px">Each card opens from the question in the tree where you need it.</p><div class="fil" id="cf"></div><div id="clist"></div></div></section>
+<section id="p-words" class="band" hidden><div class="in"><h2>C1 words</h2><p class="mute" style="margin-top:6px" id="wn"></p><div class="fil"><input id="wq" type="search" placeholder="Search a word or meaning" aria-label="Search words"><div id="wf" class="fil" style="margin:0"></div></div><div id="wlist"></div></div></section>
+
+</main>
+<dialog id="dlg"><div id="dc"></div><button id="dx">Close</button></dialog>
+<script src="model.js?v=2026-12-22"></script><script src="cards.js?v=2026-12-22"></script><script src="pocket.js?v=2026-12-22"></script><script src="traces69.js?v=2026-12-22"></script><script src="words.js?v=2026-12-22"></script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=[['Type','type'],['Question','ask'],['Look','look'],['Think','think'],['Do','do'],['Check','chk']],tag=i=>`<span class="tag" style="--c:var(--${S[i][1]})">${S[i][0]}</span>`;
+$('steps').innerHTML=S.map((_,i)=>tag(i)).join('');
+const by={};T69.forEach(x=>by[x[0]]=x);let type='D2',item=66,ans=[];
+const cbtn=id=>`<button class="kc" data-card="${id}">${E(CARDS[id].t)}</button>`;
+function parts(f){return f.split(f.includes('||')?'||':'·').map(x=>x.trim())}
+function card(id){const c=CARDS[id];return `<div class="card"><h3>${E(c.t)}</h3><p><b>Meaning.</b> ${E(c.m)}</p>${c.u?`<p><b>Usage.</b> ${E(c.u)}</p>`:''}<p><b>${c.k=='W'?'Families':c.k=='S'?'Method':'Form'}.</b></p><ul>${parts(c.f).map(x=>`<li>${E(x)}</li>`).join('')}</ul><p><b>Example.</b> ${E(c.ex)}</p><p class="t"><b>Watch out.</b> ${E(c.trap)}</p></div>`}
+function zones(){$('zones').innerHTML=ZONES.map(z=>`<div class="z"><b>${E(z.name)}</b><small>Items ${z.items}. ${E(z.ask)}</small>${Object.keys(TYPES).filter(k=>k[0]==z.id).map(k=>`<button data-type="${k}" aria-pressed="${k==type}"><i>${k}</i>${E(TYPES[k].name)}</button>`).join('')}</div>`).join('');
+$('nums').innerHTML=T69.map(x=>`<button data-item="${x[0]}" class="${x[1].slice(0,2)==type?'same':''}" aria-pressed="${x[0]==item}" aria-label="TCAS69 question ${x[0]}">${x[0]}</button>`).join('')}
+function walk(){const t=TYPES[type],path=item?by[item][1].split('>').map(s=>{const [a,b]=s.split('-');return[a,b-1]}):ans,m=Object.fromEntries(path);
+const last=path[path.length-1],lg=last&&t.gates.find(g=>g.id==last[0]),cur=item?null:!last?t.gates[0].id:lg.out[last[1]].to;let h='';
+if(item){const x=by[item];h=`<div class="item"><h3>TCAS69, question ${item}: answer ${x[2]}</h3><div class="st" style="margin-top:6px">${tag(2)}<p>${E(x[3])}</p></div><div class="st">${tag(3)}<p>${E(x[4])}</p></div><div class="st">${tag(4)}<p><b>Choose ${x[2]}.</b> Tempting: ${E(x[5])}</p></div><div class="st">${tag(5)}<p>${E(x[6])}</p></div></div>`}
+h+=`<div class="st" style="padding-top:0">${tag(0)}<div><h3>${type} ${E(t.name)}</h3><p style="margin-top:5px">${E(t.spot)}</p><p class="mute" style="margin-top:5px"><b>Read:</b> ${E(t.read)}</p></div></div>`;
+h+=t.gates.map(g=>{const hit=m[g.id],o=hit!=null?g.out[hit]:null;return `<div class="gate ${o?'lit':g.id==cur?'on':'off'}">${tag(1)}${g.x?' <span class="mute" style="font-size:15px">Possible in TCAS70. Not the key in TCAS68–69.</span>':''}<b style="margin-top:7px">${E(g.q)}</b><p class="lk">${tag(2)} ${E(g.look)}</p><p class="lk">${tag(3)} ${g.think.map(cbtn).join(' ')}</p><div class="outs">${g.out.map((x,i)=>`<button data-g="${g.id}" data-o="${i}" class="${hit===i?'hit':''}">${E(x.a)}</button>`).join('')}</div>${o&&o.do?`<div class="ex">${tag(4)} ${E(o.do)}</div>`:''}</div>`}).join('');
+h+=`<div class="st">${tag(5)}<div><p><b>${E(t.check)}</b></p><ul style="margin:8px 0 0;padding-left:20px">${t.traps.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div></div><div class="outs">${item?`<button data-item="${Math.max(1,item-1)}">Previous question</button><button data-item="${Math.min(80,item+1)}">Next question</button><button data-try="1">Try this tree myself</button>`:`<button data-try="1">Start again</button>`}</div>`;
+$('walk').innerHTML=h}
+const sort=(t,p,r)=>`<div><h3>${t}</h3><p class="mute" style="font-size:16px;margin-top:3px">${p}</p><ol>${r.map(x=>`<li><span>${E(x[0])}</span><button data-type="${x[1]}" aria-label="Open ${x[1]} ${E(TYPES[x[1]].name)}">${x[1]}</button></li>`).join('')}</ol></div>`;
+$('sorts').innerHTML=sort('Items 21–60: read the question','Go down the list. Stop at the first yes.',ROUTE_READING)+sort('Items 61–75: compare the options','How do the four options differ? If they differ in two ways, fix the verb first, then the word form.',ROUTE_GAP);
+function draw(){zones();walk()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.card){$('dc').innerHTML=card(d.card);$('dlg').showModal()}
+else if(d.type){type=d.type;item=0;ans=[];draw();if(innerWidth<981)$('walk').scrollIntoView()}
+else if(d.item){item=+d.item;type=by[item][1].slice(0,2);draw();$('walk').scrollIntoView({block:'start'})}
+else if(d.try){item=0;ans=[];draw();$('walk').scrollIntoView({block:'start'})}
+else if(d.g){if(item){item=0;ans=[]}const i=ans.findIndex(a=>a[0]==d.g);if(i>=0)ans=ans.slice(0,i);ans.push([d.g,+d.o]);draw()}});
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+$('sheet').innerHTML=Object.keys(TYPES).map(k=>`<tr><td data-l="Type"><b>${k} ${E(TYPES[k].name)}</b></td><td data-l="Look first">${E(POCKET[k][0])}</td><td data-l="Ask">${E(POCKET[k][1])}</td><td data-l="Check">${E(TYPES[k].check)}</td><td data-l="Seconds">${POCKET[k][2]}</td></tr>`).join('');
+let ck='G';const CN={G:'Grammar',S:'Exam skills',W:'Phrases by family',Q:'Question words'};
+function cards(){$('cf').innerHTML=Object.keys(CN).map(k=>`<button data-k="${k}" aria-pressed="${k==ck}">${CN[k]}</button>`).join('');$('clist').innerHTML=ck=='Q'?STEMWORDS.map(w=>`<div class="card"><h3>${E(w[0])}</h3><p>${E(w[1])}</p><p class="mute">Type ${w[2]} ${E(TYPES[w[2]].name)}</p></div>`).join(''):Object.keys(CARDS).filter(k=>CARDS[k].k==ck).map(card).join('')}
+$('cf').onclick=e=>{const k=e.target.dataset.k;if(k){ck=k;cards()}};
+let wt='all';function words(){const q=$('wq').value.toLowerCase();const r=WORDS.filter(w=>(wt=='all'||w[4]==wt)&&(w[0]+' '+w[2]).toLowerCase().includes(q));$('wf').innerHTML=[['all','All'],['new','Met in TCAS68–69'],['bank','App word bank']].map(x=>`<button data-w="${x[0]}" aria-pressed="${x[0]==wt}">${x[1]}</button>`).join('');$('wlist').innerHTML=r.map(w=>`<div class="card"><b>${E(w[0])}</b> <span class="mute">${E(w[1])}</span><p style="margin-top:2px">${E(w[2])}</p><p class="mute" style="margin-top:2px">${E(w[3])}</p></div>`).join('')||'<p>No word matches. Try fewer letters.</p>'}
+$('wq').oninput=words;$('wf').onclick=e=>{const k=e.target.dataset.w;if(k){wt=k;words()}};
+$('wn').textContent=`${WORDS.length} words and phrases: ${WORDS.filter(w=>w[4]=='bank').length} from the TCAS70 app and ${WORDS.filter(w=>w[4]=='new').length} new ones taken from the last two papers.`;
+const V=['tree','sheet','cards','words'];function go(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'tree';V.forEach(x=>$('p-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{go();scrollTo(0,0)});draw();cards();words();go();
+}</script></body></html>
